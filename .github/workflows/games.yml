@@ -1,0 +1,54 @@
+name: Profile games and guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-games
+  cancel-in-progress: false
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'c4|') || startsWith(github.event.issue.title, 'sign|')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TITLE: ${{ github.event.issue.title }}
+      PLAYER: ${{ github.event.issue.user.login }}
+      NUMBER: ${{ github.event.issue.number }}
+      BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "chess>=1.10" fonttools brotli
+      - name: Play the move
+        id: play
+        run: |
+          if [[ "$TITLE" == sign\|* ]]; then
+            MSG=$(python scripts/extras.py sign --user "$PLAYER" --body "$BODY")
+          else
+            MSG=$(python scripts/game.py --title "$TITLE" --user "$PLAYER")
+          fi
+          echo "msg=$MSG" >> "$GITHUB_OUTPUT"
+      - name: Commit board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md games assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Profile activity by @$PLAYER"
+            git pull --rebase && git push
+          fi
+      - name: Reply and close
+        env:
+          MSG: ${{ steps.play.outputs.msg }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "$MSG Thanks for playing! Head back to the profile: https://github.com/$GITHUB_REPOSITORY_OWNER"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
