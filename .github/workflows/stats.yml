@@ -1,0 +1,44 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 06:17 Türkiye time
+  workflow_dispatch:        # lets you run it manually from the Actions tab
+  push:
+    paths: ["now.yml", "projects.yml", "certs.yml"]   # redraw right away when you edit these
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      STYLE: grid           # grid | numbers | activity
+      MINER: pickaxe        # pickaxe | hash | drop | classic
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools brotli
+      - name: Generate stat cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/stats.py --user ${{ github.repository_owner }} --style $STYLE --art chain
+      - name: Ethereum, uptime, guestbook, now, project and credential cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/extras.py eth
+          python scripts/extras.py uptime
+          python scripts/extras.py guestbook
+          python scripts/extras.py now
+          python scripts/extras.py projects
+          python scripts/web3cards.py certs
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets games README.md
+          git diff --cached --quiet || (git commit -m "Update stats" && git pull --rebase && git push)
