@@ -170,7 +170,7 @@ def label(txt):
 
 # ---------------- README ----------------
 def link(title):
-    q = urllib.parse.urlencode({"title": title, "body": "Just press **Submit new issue**. The move is played automatically within a minute."})
+    q = urllib.parse.urlencode({"title": title, "body": "Just press **Create**. The move is played automatically within a minute."})
     return f"https://github.com/{REPO}/issues/new?{q}"
 
 

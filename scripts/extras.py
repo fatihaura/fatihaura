@@ -138,7 +138,7 @@ def gb_load():
 
 def gb_sign(user, body):
     msg = " ".join((body or "").replace("<!--", " ").split())
-    for junk in ("Write your message here", "Write a short message, then press Submit new issue."):
+    for junk in ("Write your message here", "Write a short message, then press Submit new issue.", "Write a short message, then press Create."):
         msg = msg.replace(junk, "").strip()
     msg = msg[:64] or "gm"
     entries = gb_load()
