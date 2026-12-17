@@ -1,0 +1,6 @@
+# Courses, certificates and POAPs shown in the CREDENTIALS section, one per line:
+#   type | title | issuer | date
+# type is "course", "certificate" or "poap". Up to 9 lines, shown 3 per row.
+# With no lines, the CREDENTIALS section stays hidden.
+#
+# course | Solidity Smart Contract Dev | Cyfrin Updraft | 2026

@@ -1,0 +1,6 @@
+# Projects shown on your profile, one per line:
+#   repo-name | one-sentence description (about 60 characters max)
+# Stars, languages and "last updated" are filled in automatically every day.
+# Lines starting with # are ignored. With no lines, the PROJECTS section stays hidden.
+#
+# spring-bank-api | Banking REST API with JWT auth, transactions and audit logs.

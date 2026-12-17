@@ -1,0 +1,8 @@
+# What you're up to right now. Edit the lines below and commit:
+# the NOW card on your profile redraws itself within a minute.
+# Format is "label: text". Up to 6 lines; each text up to ~48 characters.
+building: A REST API with Spring Boot & JWT auth
+learning: Spring Security, Docker
+deep diving: JVM internals & performance tuning
+exploring: Account abstraction (ERC-4337)
+# updated: dec 2026    <- optional; leave commented to use the current month
