@@ -68,22 +68,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/fatihaura"><picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg" />
-    <img src="assets/btn-linkedin.svg" width="24%" alt="LinkedIn" />
-  </picture></a>
-  <a href="mailto:ffatihcicek18@gmail.com"><picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg" />
-    <img src="assets/btn-email.svg" width="24%" alt="Email" />
-  </picture></a>
-  <a href="https://www.ulvane.xyz/"><picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/btn-site-light.svg" />
-    <img src="assets/btn-site.svg" width="24%" alt="ulvane.xyz" />
-  </picture></a>
-  <a href="https://x.com/fatihaura_"><picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/btn-x-light.svg" />
-    <img src="assets/btn-x.svg" width="24%" alt="X" />
-  </picture></a>
+<a href="https://www.linkedin.com/in/fatihaura"><picture><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg" /><img src="assets/btn-linkedin.svg" width="24%" alt="LinkedIn" /></picture></a>
+<a href="mailto:ffatihcicek18@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg" /><img src="assets/btn-email.svg" width="24%" alt="Email" /></picture></a>
+<a href="https://www.ulvane.xyz/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/btn-site-light.svg" /><img src="assets/btn-site.svg" width="24%" alt="ulvane.xyz" /></picture></a>
+<a href="https://x.com/fatihaura_"><picture><source media="(prefers-color-scheme: light)" srcset="assets/btn-x-light.svg" /><img src="assets/btn-x.svg" width="24%" alt="X" /></picture></a>
 </p>
 
 <details>
